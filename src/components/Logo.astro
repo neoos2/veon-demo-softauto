@@ -1,0 +1,9 @@
+---
+// Logo: the client's hexagon mark (favicon.svg of the client) + wordmark SOFTAUTO. Leads to the top of the homepage.
+interface Props { href?: string; src?: string; }
+const { href = "#top", src = "logo-mark.svg" } = Astro.props;
+---
+<a class="logo" href={href} aria-label="Soft Auto, на початок сторінки">
+  <img src={src} width="36" height="36" alt="" />
+  <span class="logo__word" aria-hidden="true">SOFTAUTO</span>
+</a>

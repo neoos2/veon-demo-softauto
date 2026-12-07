@@ -1,0 +1,69 @@
+/* Hallmark · shape: three-lane index · genre: editorial · theme: custom · job: visit · idea: "Сторінка, розкреслена на три СТО: від першого екрана до футера Soft Auto тримає перед людиною її адресу, ціну і те, на що вона погоджується до ремонту" · vibe: "cool workshop floor, three addresses, red means call"
+ * paper: #EDEEEA · accent: #C8040D · display: Geologica · body: IBM Plex Sans · hero: typographic headline over a 2px rule, three street lanes each with status, Google rating and a red call button carrying the number · nav: light bar, logo, five anchors, Telegram outline, graphite «Обрати СТО»; phone: «Меню» disclosure plus sticky call bar with a station sheet · footer: graphite, three stations with phones, channels, future pages · imagery: none · signature: three station lanes, each with its own vertical line drawn from the 2px rule, and three red numbers under three streets
+ * axes: light/geometric-sans/chromatic-red · surface: absolute · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, no client photos exist, so the lanes, the price list and the giant guarantee terms carry the page typographically */
+/* Hallmark · waive 7b · --color-surface #FFFFFF and --color-on-accent #FFFFFF · design/concept.md «Дизайн-система для FULL» fixes the open price-row surface and the text on red as #FFFFFF (6,04:1 on #C8040D); the approved concept outranks the gate (docs/process/hallmark.md priority 2) */
+/* Hallmark · answer 23 · red covers ~7% of the first screen only because the three call buttons are the primary action of a visit site; red is reserved for calling a station, posture stays restrained elsewhere */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md), filled from design/concept.md. */
+/* Client design tokens from design/concept.md (veon-concept colors and fonts). */
+:root {
+  /* colour */
+  --color-bg: #EDEEEA;
+  --color-surface: #FFFFFF;
+  --color-text: #16191D;
+  --color-muted: #585D63;
+  --color-line: #767B81;
+  --color-rule: #C9CCCC;
+  --color-accent: #C8040D;
+  --color-accent-hover: #A30309;
+  --color-on-accent: #FFFFFF;
+  --color-accent-ink: var(--color-on-accent);
+  --color-dark: #16191D;
+  --color-on-dark: #EDEEEA;
+  --color-muted-on-dark: #A9AEB4;
+  --color-rule-on-dark: #2E3238;
+  --color-accent-on-dark: #F73639;
+  --color-open: #1A6E3F;
+  --color-scrim: rgb(22 25 29 / 0.55);
+
+  /* type */
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --fs-body: 1rem;
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --fs-h2: clamp(1.875rem, 1.45rem + 1.7vw, 2.75rem);
+  --fs-h1: clamp(2.125rem, 1.05rem + 4.4vw, 4.75rem);
+  --fs-giant: clamp(3.5rem, 1.9rem + 6.4vw, 7.5rem);
+  --fs-street: clamp(1.375rem, 1rem + 1.3vw, 2.25rem);
+  --fs-small: 0.875rem;
+  --lh-text: 1.55;
+  --lh-head: 1.08;
+  --track-head: -0.02em;
+  --shrp: "SHRP" 32;
+
+  /* grid and rhythm */
+  --container: 1320px;
+  --gutter: clamp(1.25rem, 0.6rem + 2.6vw, 2.5rem);
+  --gap: clamp(1rem, 0.7rem + 1vw, 1.5rem);
+  --space: var(--gutter);
+  --s1: 0.5rem;
+  --s2: 1rem;
+  --s3: 1.5rem;
+  --s4: 2rem;
+  --s5: 3rem;
+  --block: clamp(3.5rem, 2.4rem + 4.6vw, 6rem);
+  --header-h: 72px;
+  --bar-h: 64px;
+  --btn-h: 48px;
+  --radius: 4px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 200ms;
+  --dur-draw: 700ms;
+}
+@media (max-width: 767px) {
+  :root { --dur-draw: 500ms; }
+}

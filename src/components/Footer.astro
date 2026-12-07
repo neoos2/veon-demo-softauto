@@ -1,0 +1,30 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { stos, telegram, email, instagram } from "../data/sto";
+interface Props { base?: string; logoSrc?: string; }
+const { base = "", logoSrc } = Astro.props;
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <Logo href={base ? base : "#top"} src={logoSrc} />
+      <p>Три СТО у Львові. Пн–Пт 10:00–19:00, Сб 10:00–15:00, неділя вихідний.</p>
+    </div>
+    <ul class="footer__stos" aria-label="СТО і телефони">
+      {stos.map((s) => (
+        <li><span class="footer__street">{s.street}</span><a class="footer__tel" href={s.tel}>{s.phone}</a></li>
+      ))}
+    </ul>
+    <ul class="footer__links" aria-label="Канали і розділи">
+      <li><a href={telegram} rel="noopener" target="_blank">Telegram</a></li>
+      <li><a href={`mailto:${email}`}>{email}</a></li>
+      <li><a href={instagram} rel="noopener" target="_blank" data-rec="S-R013">Instagram @soft_avtocenter</a></li>
+      <li><FutureLink>Про нас</FutureLink></li>
+      <li><FutureLink>Новини</FutureLink></li>
+      <li><FutureLink>Оферта і конфіденційність</FutureLink></li>
+      <li><FutureLink>Контакти</FutureLink></li>
+    </ul>
+  </div>
+  <div class="container footer__base"><p>© 2026 Soft Auto, Львів</p></div>
+</footer>

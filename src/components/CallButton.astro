@@ -1,0 +1,11 @@
+---
+// Red call button: the only red action on the page. The number is visible as text.
+import Icon from "./Icon.astro";
+import type { Sto } from "../data/sto";
+interface Props { sto: Sto; variant?: "solid" | "on-dark"; class?: string; }
+const { sto, variant = "solid", class: cls } = Astro.props;
+---
+<a class:list={["call", `call--${variant}`, cls]} href={sto.tel} aria-label={`Зателефонувати на СТО ${sto.street}: ${sto.phone}`}>
+  <Icon name="phone" class="call__icon" />
+  <span class="call__num">{sto.phone}</span>
+</a>

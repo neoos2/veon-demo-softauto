@@ -1,0 +1,45 @@
+---
+// Light header, not sticky. Desktop: five anchors + Telegram + «Обрати СТО». Phone: «Меню» disclosure.
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { stos, telegram } from "../data/sto";
+interface Props { base?: string; logoSrc?: string; }
+const { base = "", logoSrc } = Astro.props;
+const links = [
+  { href: `${base}#poslugy`, label: "Послуги" },
+  { href: `${base}#proces`, label: "Як працюємо" },
+  { href: `${base}#harantiia`, label: "Гарантія" },
+  { href: `${base}#marky`, label: "Марки" },
+  { href: `${base}#sto`, label: "СТО і контакти" },
+];
+---
+<header class="header" data-rec="W-R004">
+  <div class="container header__row">
+    <Logo href={base ? base : "#top"} src={logoSrc} />
+    <nav class="header__nav" aria-label="Розділи сторінки">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <a class="btn btn--outline" href={telegram} rel="noopener" target="_blank"><Icon name="telegram" />Telegram</a>
+      <a class="btn btn--dark" href={`${base}#sto`}>Обрати СТО</a>
+    </div>
+    <details class="menu" data-menu>
+      <summary class="menu__toggle"><Icon name="menu" class="menu__open" /><Icon name="close" class="menu__close" /><span>Меню</span></summary>
+      <div class="menu__panel">
+        <nav aria-label="Розділи сторінки, мобільне меню">
+          <ul class="menu__links">
+            {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </nav>
+        <ul class="menu__phones" aria-label="Телефони СТО">
+          {stos.map((s) => (
+            <li><a href={s.tel}><span class="menu__street">{s.street}</span><span class="menu__num">{s.phone}</span></a></li>
+          ))}
+        </ul>
+        <a class="btn btn--outline menu__tg" href={telegram} rel="noopener" target="_blank"><Icon name="telegram" />Написати в Telegram</a>
+      </div>
+    </details>
+  </div>
+</header>

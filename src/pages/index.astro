@@ -1,0 +1,195 @@
+---
+// Soft Auto homepage. Concept: design/concept.md («Сторінка, розкреслена на три СТО»), UX: ux/demo-home.md.
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import CallButton from "../components/CallButton.astro";
+import Status from "../components/Status.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Icon from "../components/Icon.astro";
+import { stos, telegram, email, scheduleText } from "../data/sto";
+import { directions, brands } from "../data/services";
+
+const title = "СТО у Львові: діагностика, ремонт і ТО авто — Soft Auto";
+const description = "Три СТО Soft Auto у Львові: Польова, Кульпарківська, Олени Пчілки. Кошторис із фото до ремонту, гарантія 6 міс. або 10 000 км. Ціни від 600 грн.";
+
+const steps = [
+  { title: "Заявка", text: "Телефоном на обрану СТО або в Telegram." },
+  { title: "Діагностика й кошторис із фото", text: "Фото несправностей і суму надсилаємо в месенджер." },
+  { title: "Погодження", text: "Ви вирішуєте, що робити зараз, а що може зачекати." },
+  { title: "Ремонт", text: "З фотозвітом, актом виконаних робіт і гарантією." },
+  { title: "Нагадування про ТО", text: "Нагадаємо, коли настане час наступного ТО." },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Soft Auto",
+  email,
+  sameAs: ["https://www.instagram.com/soft_avtocenter"],
+  subOrganization: stos.map((s) => ({
+    "@type": "AutoRepair",
+    name: `Soft Auto, ${s.street}`,
+    telephone: s.tel.replace("tel:", ""),
+    address: { "@type": "PostalAddress", streetAddress: `вул. ${s.street}`, addressLocality: "Львів", addressCountry: "UA" },
+    hasMap: s.maps,
+    openingHoursSpecification: [
+      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "10:00", closes: "19:00" },
+      { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "10:00", closes: "15:00" },
+    ],
+    aggregateRating: { "@type": "AggregateRating", ratingValue: "4.7", reviewCount: s.reviews, bestRating: "5" },
+  })),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+
+  <Section id="hero" class="hero" label="Три СТО Soft Auto" rec="GA-R001,GA-R002,MA-R001,MA-R002,SE-R001,SE-R002,SE-R003,SE-R004,W-R005">
+    <div class="container hero__top">
+      <h1 class="hero__title">Три СТО у&nbsp;Львові з&nbsp;кошторисом до&nbsp;ремонту і&nbsp;гарантією після</h1>
+      <div class="hero__aside">
+        <p class="hero__lead">Ремонт, діагностика і ТО преміальних і масових марок. Фото несправностей і суму надсилаємо до початку робіт.</p>
+        <a class="btn btn--outline hero__tg" href={telegram} rel="noopener" target="_blank"><Icon name="telegram" />Описати проблему в Telegram</a>
+      </div>
+    </div>
+    <div class="container">
+      <ul class="lanes hero__lanes" data-hero-calls data-draw>
+        {stos.map((s) => (
+          <li class="lane">
+            <p class="lane__street">{s.street}</p>
+            <Status />
+            <p class="lane__rating"><span class="lane__score">{s.rating} у Google</span><span class="lane__count">{s.reviews} {s.reviewsWord}</span></p>
+            <CallButton sto={s} class="lane__call" />
+          </li>
+        ))}
+      </ul>
+      <a class="hero__tg-m" href={telegram} rel="noopener" target="_blank"><Icon name="telegram" />Описати проблему в Telegram</a>
+      <p class="hero__warranty">Гарантія 6 місяців або 10&nbsp;000&nbsp;км на ходову, гальма, двигун і трансмісію</p>
+    </div>
+  </Section>
+
+  <Section id="poslugy" class="block prices" rec="W-R001">
+    <div class="container prices__grid">
+      <div class="prices__aside">
+        <h2 class="h2" data-reveal>Ціни за роботу — до кошторису</h2>
+        <p class="prices__note">Ціна без запчастин. Остаточну суму називаємо в кошторисі після діагностики, до початку ремонту.</p>
+        <p class="prices__pay">Оплата частинами: до 6 платежів з monobank. Умови уточнює адміністратор СТО.</p>
+        <p class="prices__more"><FutureLink class="fl-strong">Повний прайс</FutureLink> <FutureLink class="fl-strong">Усі послуги</FutureLink></p>
+      </div>
+      <div class="pricelist">
+        {directions.map((d, i) => (
+          <details class="pricerow" open={i === 0}>
+            <summary class="pricerow__sum">
+              <span class="pricerow__name">{d.name}</span>
+              <span class="pricerow__from">{d.from}</span>
+              <Icon name="chevron" class="pricerow__chev" />
+            </summary>
+            <div class="pricerow__body">
+              <table class="pricetable">
+                <caption class="visually-hidden">{d.name}: ціни за роботу</caption>
+                <tbody>
+                  {d.items.map((it) => (
+                    <tr>
+                      <th scope="row">{it.name}{it.note && <span class="pricetable__note">{it.note}</span>}</th>
+                      <td>{it.price}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {d.extra && <p class="pricerow__extra">{d.extra}</p>}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <Section id="proces" class="block process" rec="W-R002">
+    <div class="container">
+      <h2 class="h2 process__title" data-reveal>Як ми працюємо: кошторис і погодження до ремонту</h2>
+      <ol class="steps">
+        {steps.map((st, i) => (
+          <li class:list={["step", { "step--key": i === 1 || i === 2 }]} data-step={`0${i + 1}`}>
+            <h3 class="step__title">{st.title}</h3>
+            <p class="step__text">{st.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="process__brace"><span>Ремонт починаємо лише після вашої згоди</span></p>
+      <div class="process__foot">
+        <a class="btn btn--outline" href={telegram} rel="noopener" target="_blank"><Icon name="telegram" />Описати проблему в Telegram</a>
+        <p class="process__tools">Обладнання: стенд 3D-геометрії коліс, дилерські та універсальні сканери, осцилограф, підйомники й стенди ходової, вібростенд.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="harantiia" class="block warranty" rec="W-R002">
+    <div class="container warranty__grid">
+      <h2 class="h2 warranty__title" data-reveal>Гарантія на ремонт</h2>
+      <div class="warranty__terms" data-reveal>
+        <p class="warranty__big"><span>6 місяців</span> <span class="warranty__or">або</span> <span>10&nbsp;000&nbsp;км</span></p>
+        <p class="warranty__cap">Що настане раніше. Ходова, гальма, двигун і трансмісія, відлік від дати акта.</p>
+      </div>
+      <dl class="warranty__table">
+        <div><dt>Автоелектрика</dt><dd>3 місяці</dd></div>
+        <div><dt>Планове ТО</dt><dd>до наступного регламентного ТО</dd></div>
+        <div><dt>Запчастини</dt><dd>гарантія виробника</dd></div>
+        <div><dt>Огляд за гарантією</dt><dd>безплатно, розгляд звернення до 3 робочих днів</dd></div>
+      </dl>
+      <p class="warranty__except">Гарантія не діє на запчастини клієнта, після втручання іншого сервісу, при порушених умовах експлуатації, на тимчасові рішення і природний знос. <FutureLink class="fl-dark">Повні умови гарантії</FutureLink></p>
+      <div class="warranty__calls">
+        <p class="warranty__ask">Зверніться на ту СТО, де ремонтували</p>
+        <ul class="warranty__list">
+          {stos.map((s) => (
+            <li><span class="warranty__street">{s.street}</span><a class="warranty__tel" href={s.tel} aria-label={`Зателефонувати на СТО ${s.street}: ${s.phone}`}>{s.phone}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="marky" class="block brands" rec="W-R003">
+    <div class="container brands__grid">
+      <h2 class="h2" data-reveal>Марки, які обслуговуємо</h2>
+      <p class="brands__lead">Обслуговуємо преміальні й масові марки.</p>
+      <ul class="brands__list">
+        {brands.map((b) => <li><FutureLink class="brand">{b}</FutureLink></li>)}
+        <li class="brands__etc">та інші</li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="sto" class="block stos" rec="W-R003">
+    <div class="container">
+      <h2 class="h2 stos__title" data-reveal>Три СТО Soft Auto у Львові</h2>
+      <ul class="lanes stos__lanes" data-draw>
+        {stos.map((s) => (
+          <li class="lane lane--full">
+            <h3 class="lane__street lane__street--big">{s.street}</h3>
+            <p class="lane__addr">{s.address}</p>
+            <Status />
+            <dl class="lane__hours">
+              {scheduleText.map((h) => { const [d, ...t] = h.split(" "); return <div><dt>{d}</dt><dd>{t.join(" ")}</dd></div>; })}
+            </dl>
+            <p class="lane__rating"><span class="lane__score">{s.rating} у Google</span><span class="lane__count">{s.reviews} {s.reviewsWord}</span></p>
+            <CallButton sto={s} class="lane__call" />
+            <div class="lane__links">
+              <a class="lane__route" href={s.maps} rel="noopener" target="_blank"><Icon name="route" />Прокласти маршрут</a>
+              <FutureLink class="lane__more">Детальніше про СТО</FutureLink>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="stos__channels">
+        <a class="btn btn--outline" href={telegram} rel="noopener" target="_blank"><Icon name="telegram" />Написати в Telegram</a>
+        <p>E-mail: <a href={`mailto:${email}`}>{email}</a></p>
+      </div>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

@@ -1,0 +1,22 @@
+---
+// Phone-only sticky bar (64px): «Зателефонувати» opens a sheet with the three stations, plus Telegram.
+// Appears once the hero call buttons leave the screen (src/scripts/ui.ts). Hidden without scripts: the hero and #sto carry the numbers.
+import Icon from "./Icon.astro";
+import { stos, telegram, scheduleText } from "../data/sto";
+---
+<div class="bar" data-bar>
+  <a class="bar__call" href="#sto" data-sheet-open aria-haspopup="dialog" aria-controls="sto-sheet"><Icon name="phone" />Зателефонувати</a>
+  <a class="bar__tg" href={telegram} rel="noopener" target="_blank"><Icon name="telegram" />Telegram</a>
+</div>
+<dialog class="sheet" id="sto-sheet" aria-labelledby="sheet-title">
+  <div class="sheet__head">
+    <h2 class="sheet__title" id="sheet-title">Оберіть СТО</h2>
+    <button class="sheet__close" type="button" data-sheet-close><Icon name="close" />Закрити</button>
+  </div>
+  <ul class="sheet__list">
+    {stos.map((s) => (
+      <li><a class="sheet__row" href={s.tel}><span class="sheet__street">{s.street}</span><span class="sheet__num"><Icon name="phone" />{s.phone}</span></a></li>
+    ))}
+  </ul>
+  <p class="sheet__hours">{scheduleText[0]}, {scheduleText[1]}</p>
+</dialog>
